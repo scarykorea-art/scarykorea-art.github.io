@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바로가기</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0b1f);--ink:light-dark(#141414,#f2f0fa);--main:#7d2ae8;--sub:light-dark(#00c4cc,#00c4cc);--soft:light-dark(#f1ebfd,#1d1636)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{width:100%;max-width:440px;display:grid;gap:16px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px;font-weight:800}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--main);color:#fff;text-decoration:none;font-size:24px;font-weight:800;border-radius:24px;min-height:44vh;max-height:340px;padding:24px;box-shadow:0 12px 0 var(--sub)}
+.go:active{transform:translateY(6px);box-shadow:0 6px 0 var(--sub)}
+.go:focus-visible,button:focus-visible{outline:3px solid var(--sub);outline-offset:4px}
+.go svg{width:44px;height:44px}
+.row{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px}
+.row code{flex:1;font-size:14px;overflow-wrap:anywhere}
+button{min-height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font:inherit;font-weight:800;padding:0 16px;cursor:pointer}
+p{margin:0;font-size:14px;opacity:.7}
+</style>
+<main>
+<h1>바로가기</h1>
+<a class="go" id="go" href="https://canva.link/g3rsqb4sm266i89">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+캔바 강의자료
+</a>
+<div class="row"><code>canva.link/g3rsqb4sm266i89</code><button id="cp" type="button">복사</button></div>
+</main>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText('https://canva.link/g3rsqb4sm266i89');b.textContent='복사됨'}
+catch(e){b.textContent='복사 실패'}
+setTimeout(()=>b.textContent='복사',1500)
+});
+}
+</script>
+</body>
+</html>
